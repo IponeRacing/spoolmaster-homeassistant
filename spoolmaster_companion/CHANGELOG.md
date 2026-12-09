@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.1
+
+- Built from `ghcr.io/iponeracing/spoolmaster-relay:1.6.1`.
+- Anycubic (stock firmware): empty filament slots shown as empty, nozzle
+  target kept while preheating.
+- Elegoo Centauri Carbon: files on the USB drive found and started.
+- OctoPrint: flow from 50 to 150 %.
+- Slot setup and file thumbnails offered remotely only when the printer
+  supports them.
+
 ## 1.6.0
 
 - First version for Home Assistant, built from the companion image
