@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.2
+
+- Built from `ghcr.io/iponeracing/spoolmaster-relay:1.6.2`.
+- Bambu Lab (developer mode): load and unload an AMS slot, move the axes.
+
 ## 1.6.1
 
 - Built from `ghcr.io/iponeracing/spoolmaster-relay:1.6.1`.
