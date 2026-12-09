@@ -1,0 +1,38 @@
+# App Home Assistant du compagnon Spool Master.
+# « version » doit être une version publiée de l'image
+# ghcr.io/iponeracing/spoolmaster-relay : le Supervisor la passe au
+# Dockerfile (BUILD_VERSION), qui construit l'app sur l'appareil à partir de
+# cette image. C'est le seul numéro à changer pour monter de version, et un
+# nouveau numéro ici est ce qui propose la mise à jour aux utilisateurs.
+# Essayé le 09.12.2026 sur Home Assistant OS 18.4 (Supervisor 2026.12.0,
+# Core 2026.12.1, aarch64) : voir README.md du dossier parent.
+name: "Spool Master companion"
+version: "1.6.0"
+slug: "spoolmaster_companion"
+description: "Notifications, remote camera and remote control of your 3D printers for the Spool Master app"
+url: "https://spoolmaster.app/en/guides/companion-docker/"
+# Les seules architectures que Home Assistant prend encore en charge ; l'image
+# publiée les a toutes les deux (et arm/v7, que Home Assistant n'accepte plus
+# que par tolérance).
+arch:
+  - aarch64
+  - amd64
+startup: application
+boot: auto
+# init (défaut : true) : le Supervisor lance le compagnon sous l'init de
+# Docker, comme `docker run --init` ; l'image n'a pas d'init à elle.
+# Réseau de l'hôte, indispensable :
+# - l'app trouve le compagnon en essayant le port TCP 8756 de chaque adresse
+#   du Wi-Fi (pas de mDNS), et le compagnon n'accepte que des adresses
+#   d'origine privées : il doit voir la vraie adresse du téléphone ;
+# - il joint les imprimantes du réseau local et ouvre le port UDP 8555 de
+#   la caméra à distance sur la box (UPnP, PCP, NAT-PMP).
+host_network: true
+# Vérification que le Supervisor fait quand l'utilisateur active « Watchdog »
+# dans la fiche de l'app (désactivé par défaut par Home Assistant) : le port
+# 8756 du service local doit accepter les connexions.
+watchdog: "tcp://[HOST]:[PORT:8756]"
+# Aucune option : tout se règle depuis l'app (Atelier › menu ⋮ ›
+# Connexions › Le compagnon).
+options: {}
+schema: {}

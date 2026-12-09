@@ -1,0 +1,7 @@
+# Dépôt d'apps Home Assistant du compagnon Spool Master.
+# Ce dossier (homeassistant/) va tel quel à la racine d'un dépôt Git public ;
+# l'utilisateur ajoute son adresse dans Paramètres › Applications ›
+# Installer une application › ⋮ › Dépôts (ou par le bouton du README).
+name: Spool Master
+url: https://github.com/IponeRacing/spoolmaster-homeassistant
+maintainer: EngageEngine <info@engageengine.ch>
