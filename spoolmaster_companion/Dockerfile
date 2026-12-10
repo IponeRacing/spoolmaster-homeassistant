@@ -4,7 +4,7 @@
 # --build-arg BUILD_VERSION (vu dans son journal le 09.12.2026). Pour
 # monter de version, ne changer que « version » dans config.yaml ; la
 # valeur ci-dessous ne sert qu'à un docker build à la main.
-ARG BUILD_VERSION=1.6.2
+ARG BUILD_VERSION=1.6.3
 FROM ghcr.io/iponeracing/spoolmaster-relay:${BUILD_VERSION}
 # En administrateur : le dossier /data que le Supervisor fournit à une app
 # appartient à root (0755), pas à l'utilisateur 65532 de l'image d'origine.

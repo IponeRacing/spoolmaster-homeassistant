@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.3
+
+- Built from `ghcr.io/iponeracing/spoolmaster-relay:1.6.3`.
+- Elegoo Centauri Carbon 2: reconnects cleanly when the printer still
+  holds the previous registration ("already registered").
+- Klipper and Centauri Carbon 2: actual print speed in mm/s.
+- QIDI Box (Qidi Q2, Plus4, Max4): slots, material, colour, loaded slot.
+
 ## 1.6.2
 
 - Built from `ghcr.io/iponeracing/spoolmaster-relay:1.6.2`.
