@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.6.5
+
+- Built from `ghcr.io/iponeracing/spoolmaster-relay:1.6.5`.
+- Bambu Lab: the download link announced by the printer is only followed
+  over HTTPS (plain HTTP only inside the local network).
+
+## 1.6.4
+
+- Built from `ghcr.io/iponeracing/spoolmaster-relay:1.6.4`.
+- Bambu Lab: for a print started from the cloud, the filament weight is
+  read from the download link the printer announces when the print starts.
+  A stalled file transfer is now stopped in time so the other read paths
+  get their turn.
+- Print journal: each entry says how the print file was read, so the app
+  can tell why a weight is missing.
+- Elegoo Centauri Carbon 2, multicolour prints: grams per colour read
+  from the G-code, purge included.
+- An identical part printed again while the app is closed is counted.
+
 ## 1.6.3
 
 - Built from `ghcr.io/iponeracing/spoolmaster-relay:1.6.3`.
